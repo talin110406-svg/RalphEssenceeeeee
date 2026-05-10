@@ -1,0 +1,661 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<title>Ralph Essence</title>
+
+<style>
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f7f5;
+  color: #1f1f1f;
+}
+
+/* =========================
+   HEADER
+========================= */
+.header {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 40px;
+  background: #ffffff;
+  border-bottom: 1px solid #e8edf3;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 18px;
+  color: #4a6fa5;
+  letter-spacing: 1px;
+}
+
+.nav-menu a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #6b6b6b;
+  transition: 0.3s;
+}
+
+.nav-menu a:hover {
+  color: #4a6fa5;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+.container {
+  padding: 40px;
+}
+
+.section-title {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+/* =========================
+   FILTER BUTTONS
+========================= */
+.category-filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.filter-btn {
+  padding: 8px 15px;
+  border: 1px solid #e0e0e0;
+  background: #fff;
+  color: #6b6b6b;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.filter-btn.active {
+  background: #4a6fa5;
+  color: #fff;
+  border-color: #4a6fa5;
+}
+
+.filter-btn:hover {
+  background: #e8edf3;
+}
+
+/* =========================
+   PRODUCT GRID
+========================= */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-bottom:20px;
+}
+
+/* =========================
+   PRODUCT CARD (SQUARE)
+========================= */
+.product-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 12px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+}
+
+/* IMAGE (FULL VIEW, NO CROP) */
+.product-image {
+  height: 60%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f7f7f5;
+  border-radius: 10px;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* TEXT */
+.product-brand {
+  font-size: 12px;
+  color: #6b6b6b;
+}
+
+.product-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.product-price {
+  color: #4a6fa5;
+  font-weight: bold;
+}
+
+/* =========================
+   CONTACT SECTION
+========================= */
+.contact-section {
+  background: #ffffff;
+  margin-top: 60px;
+  padding: 50px 40px;
+  border-top: 1px solid #e8edf3;
+}
+
+.contact-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+/* LEFT INFO */
+.contact-title {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.contact-description {
+  font-size: 14px;
+  color: #6b6b6b;
+  margin-bottom: 20px;
+}
+
+.contact-item {
+  margin-bottom: 15px;
+}
+
+.contact-item h4 {
+  font-size: 14px;
+  color: #4a6fa5;
+}
+
+.contact-item p {
+  font-size: 14px;
+  color: #6b6b6b;
+}
+
+/* FORM */
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  font-size: 13px;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+  outline: none;
+  background: #fff;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #4a6fa5;
+}
+
+/* BUTTON */
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  background: #4a6fa5;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.submit-btn:hover {
+  background: #3b5c8a;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 80px) {
+  .contact-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+
+    <link rel="manifest" href="./psadc-manifest.json">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">RALPH ESSENCE</div>
+  <nav class="nav-menu">
+    <a href="#">HOME</a>
+    <a href="#">PRODUCTS</a>
+    <a href="#contact-section">CONTACT</a>
+    <a href="#"><i class="fa-solid fa-cart-shopping"></i></a>
+  </nav>
+</header>
+
+<!-- PRODUCTS -->
+<div class="container">
+
+  <h2 class="section-title">Classic Favorites</h2>
+
+  <div class="category-filters">
+    <button onclick="showCategory('all')" class="filter-btn active">All</button>
+    <button onclick="showCategory('tshirt')" class="filter-btn">T-Shirt</button>
+    <button onclick="showCategory('hoodie')" class="filter-btn">Hoodie</button>
+    <button onclick="showCategory('polo')" class="filter-btn">Polo</button>
+  </div>
+
+  <!-- FIRST PRODUCT GRID -->
+<div class="product hoodie">
+  <div class="product-grid">
+    <!-- Hoodie1 -->
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pandoy\eh1.webp">
+      </div>
+      <p class="product-brand">Hoodie</p>
+      <p class="product-name">Essentials Hoodie Black</p>
+      <p class="product-price">₱1,899.95</p>
+      <p><a href="https://theessentialsph.com/products/essentials-hoodie-black" target="_blank">View here</a></p>
+    </div>
+    <!-- Hoodie2 -->
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pandoy\eh2.webp">
+      </div>
+      <p class="product-brand">Hoodie</p>
+      <p class="product-name">Essentials Hoodie Khaki</p>
+      <p class="product-price">₱1,899.95</p>
+      <p><a href="https://theessentialsph.com/products/essentials-hoodie-khaki" target="_blank">View here</a></p>
+    </div>
+    <!-- Hoodie3 -->
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pandoy\Essentialsh3.webp">
+      </div>
+      <p class="product-brand">Hoodie</p>
+      <p class="product-name">Essentials Hoodie Dark Gray</p>
+      <p class="product-price">₱1,899.95</p>
+      <p><a href="https://theessentialsph.com/products/essentials-hoodie-dark-gray" target="_blank">View here</a></p>
+    </div>
+    <!-- Hoodie4 -->
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pandoy\eh4.webp">
+      </div>
+      <p class="product-brand">Hoodie</p>
+      <p class="product-name">Essentials Hoodie White</p>
+      <p class="product-price">₱1,899.95</p>
+      <p><a href="https://theessentialsph.com/products/essentials-hoodie-white" target="_blank">View here</a></p>
+    </div>
+  </div>
+
+<!-- SECOND PRODUCT GRID -->
+  <div class="product-grid">
+    <!-- Hoodie5 -->
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pandoy\rlh1.webp">
+      </div>
+      <p class="product-brand">Hoodie</p>
+      <p class="product-name">Polo Ralph Lauren <br>Men's Polo Bear Fleece Hoodie</p>
+      <p class="product-price">₱14,000.00</p>
+      <p><a href="https://rustans.com/products/polo-ralph-lauren-mens-polo-bear-fleece-hoodie">View here</a></p>
+    </div>
+    <!-- Hoodie6 -->
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pandoy\rlh2.webp">
+      </div>
+      <p class="product-brand">Hoodie</p>
+      <p class="product-name">Polo Ralph Lauren <br>Men's Ombré Big Pony Fleece Hoodie Navy</p>
+      <p class="product-price">₱14,350.00</p>
+      <p><a href="https://rustans.com/products/polo-ralph-lauren-men-s-ombre-big-pony-fleece-hoodie-navy">View here</a></p>
+    </div>
+    <!-- Hoodie7 -->
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pandoy\rlh3.webp">
+      </div>
+      <p class="product-brand">Hoodie</p>
+      <p class="product-name">Polo Ralph Lauren <br>Men's Polo Bear Fleece Hoodie Andover Heather</p>
+      <p class="product-price">₱14,000.00</p>
+      <p><a href="https://rustans.com/products/polo-ralph-lauren-mens-polo-bear-fleece-hoodie-andover-heather">View here</a></p>
+    </div>
+    <!-- Hoodie8 -->
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pandoy\rlh4.webp">
+      </div>
+      <p class="product-brand">Hoodie</p>
+      <p class="product-name">Polo Ralph Lauren <br>Men's Polo Bear Fleece Hoodie F24 Newport Navy Vrsy Bear</p>
+      <p class="product-price">₱14,000.00</p>
+      <p><a href="https://rustans.com/products/polo-ralph-lauren-mens-polo-bear-fleece-hoodie-f24-newport-navy-vrsy-bear">View here</a></p>
+    </div>
+  </div>
+</div>
+  
+  <!-- THIRD PRODUCT GRID -->
+  <div class="product tshirt">
+  <div class="product-grid">
+    <!-- tshirt1 -->
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pandoy\et1.webp">
+      </div>
+      <p class="product-brand">T-Shirt</p>
+      <p class="product-name">ESSENTIALS Los Angeles 90s Tee</p>
+      <p class="product-price">₱5,500.00</p>
+      <p><a href="https://fearofgod.com/en-ph/collections/essentials-mens-tops/products/essentials-90s-short-sleeve-tee-125ho254563f-vintage-black" target="_blank">View here</a></p>
+    </div>
+    <!-- tshirt2 -->
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pandoy\et2.webp">
+      </div>
+      <p class="product-brand">T-Shirt</p>
+      <p class="product-name">ESSENTIALS Fear of God Essentials 90s Tee</p>
+      <p class="product-price">₱5,500.00</p>
+      <p><a href="https://fearofgod.com/en-ph/collections/essentials-mens-tops/products/essentials-90s-short-sleeve-tee-125ho254471f-smoke-grey" target="_blank">View here</a></p>
+    </div>
+    <!-- tshirt3 -->
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pandoy\et3.webp">
+      </div>
+      <p class="product-brand">T-Shirt</p>
+      <p class="product-name">ESSENTIALS Ponte 90s Tee</p>
+      <p class="product-price">₱7,100.00</p>
+      <p><a href="https://fearofgod.com/en-ph/collections/essentials-mens-tops/products/essentials-90s-short-sleeve-tee-125ho254503f-ivory" target="_blank">View here</a></p>
+    </div>
+    <!-- tshirt4 -->
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pandoy\et4.webp">
+      </div>
+      <p class="product-brand">T-Shirt</p>
+      <p class="product-name">ESSENTIALS Baseball Tee</p>
+      <p class="product-price">₱5,500.00</p>
+      <p><a href="https://fearofgod.com/en-ph/collections/essentials-mens-tops/products/essentials-baseball-tee-125ho254481f-smoke-grey-crimson" target="_blank">View here</a></p>
+    </div>
+  </div>
+
+  <!-- 4th PRODUCT GRID -->
+  <div class="product-grid">
+    <!-- tshirt5 -->
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pandoy\rlt1.webp">
+      </div>
+      <p class="product-brand">T-Shirt</p>
+      <p class="product-name">Polo Ralph Lauren <br>Classic Fit Polo Bear Jersey T-Shirt</p>
+      <p class="product-price">₱7,550.00</p>
+      <p><a href="https://www.zalora.com.ph/p/polo-ralph-lauren-classic-fit-polo-bear-jersey-t-shirt-white-3667594" target="_blank">View here</a></p>
+    </div>
+    <!-- tshirt6 -->
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pandoy\rlt2.webp">
+      </div>
+      <p class="product-brand">T-Shirt</p>
+      <p class="product-name">Polo Ralph Lauren Classic Fit Big Pony Jersey T-Shirt</p>
+      <p class="product-price">₱8,350.00</p>
+      <p><a href="https://www.zalora.com.ph/p/polo-ralph-lauren-classic-fit-big-pony-jersey-t-shirt-blue-3813252" target="_blank">View here</a></p>
+    </div>
+    <!-- tshirt7 -->
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pandoy\rlt3.webp">
+      </div>
+      <p class="product-brand">T-Shirt</p>
+      <p class="product-name">Polo Ralph Lauren Custom Slim Fit Jersey Crewneck T-Shirt</p>
+      <p class="product-price">₱5,550.00</p>
+      <p><a href="https://www.zalora.com.ph/p/polo-ralph-lauren-custom-slim-fit-jersey-crewneck-t-shirt-white-4074569" target="_blank">View here</a></p>
+    </div>
+    <!-- tshirt8 -->
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pandoy\rlt4.webp">
+      </div>
+      <p class="product-brand">T-Shirt</p>
+      <p class="product-name">Polo Ralph Lauren Custom Slim Fit Polo Bear Jersey T-Shirt</p>
+      <p class="product-price">₱7,550.00</p>
+      <p><a href="https://www.zalora.com.ph/p/polo-ralph-lauren-custom-slim-fit-polo-bear-jersey-t-shirt-blue-4101983" target="_blank">View here</a></p>
+    </div>
+  </div>
+  </div>
+
+  <div class="product polo">
+  <!-- 5th PRODUCT GRID -->
+  <div class="product-grid">
+    <!-- pshirt1 -->
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pandoy\p1.webp">
+      </div>
+      <p class="product-brand">Polo Shirt</p>
+      <p class="product-name">Men's Classic Fit Stretch Mesh Polo Shirt Austin Blue</p>
+      <p class="product-price">₱12,500.00</p>
+      <p><a href="https://rustans.com/products/polo-ralph-lauren-mens-classic-fit-stretch-mesh-polo-shirt-austin-blue" target="_blank">View here</a></p>
+    </div>
+    <!-- pshirt2 -->
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pandoy\p2.webp">
+      </div>
+      <p class="product-brand">Polo Shirt</p>
+      <p class="product-name">Men's Custom Slim Fit Stretch Mesh Polo Shirt Adirondack Berry/White</p>
+      <p class="product-price">₱12,000.00</p>
+      <p><a href="https://rustans.com/products/polo-ralph-lauren-mens-custom-slim-fit-stretch-mesh-polo-shirt-adirondack-berry-white" target="_blank">View here</a></p>
+    </div>
+    <!-- pshirt3 -->
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pandoy\p3.webp">
+      </div>
+      <p class="product-brand">Polo Shirt</p>
+      <p class="product-name">Polo Ralph Lauren <br>Women's Floral Knit Wool Polo Shirt Green Multi</p>
+      <p class="product-price">₱21,000.00</p>
+      <p><a href="https://rustans.com/products/polo-ralph-lauren-womens-floral-knit-wool-polo-shirt-green-multi" target="_blank">View here</a></p>
+    </div>
+    <!-- pshirt4 -->
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pandoy\p4.webp">
+      </div>
+      <p class="product-brand">Polo Shirt</p>
+      <p class="product-name">Polo Ralph Lauren <br>Men's Classic Fit Polo Match–Print Polo Shirt Billiard Multi Down The Field</p>
+      <p class="product-price">₱13,500.00</p>
+      <p><a href="https://rustans.com/products/polo-ralph-lauren-mens-classic-fit-polo-match-print-polo-shirt-billiard-multi-down-the-field" target="_blank">View here</a></p>
+    </div>
+  </div>
+  </div>
+  
+</div>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact-section">
+
+  <div class="contact-wrapper">
+
+    <!-- INFO -->
+    <div>
+      <h2 class="contact-title">Get In Touch</h2>
+      <p class="contact-description">
+        We’d love to hear from you. Send us a message anytime.
+      </p>
+
+      <div class="contact-item">
+        <h4>Address</h4>
+        <p>Sorsogon City, Sorsogon</p>
+      </div>
+
+      <div class="contact-item">
+        <h4>Phone</h4>
+        <p>09123456789</p>
+      </div>
+
+      <div class="contact-item">
+        <h4>Email</h4>
+        <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="f89b97968c999b8cb89d8b8b9d969b9d96918a99948890d69b9795">ralphessence@email.com</a></p>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <form class="contact-form">
+
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="e.g. Ralph Dela Cruz">
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="e.g. ralph@email.com">
+      </div>
+
+      <div class="form-group">
+        <label>Subject</label>
+        <input type="text" placeholder="Message subject">
+      </div>
+
+      <div class="form-group">
+        <label>Message</label>
+        <textarea rows="5" placeholder="Your message"></textarea>
+      </div>
+
+      <button class="submit-btn">Send Message</button>
+
+    </form>
+
+  </div>
+</div>
+
+<!-- SCRIPT -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+</script>
+
+<svg style="z-index:9997;position:fixed;bottom:0;right:0" viewBox="0 0 315 27" width="315" height="27">
+  <path d="M143.905 0.043004L85.585 0.105C75.385 0.0870005 66.415 1.866 58.655 5.535C50.765 9.265 42.855 12.989 34.975 16.73C27.165 20.443 26.057 22.638 15.778 22.501C5.775 22.368 2.44 26.781 0 26.781L0.545006 26.693C22.005 26.672 43.455 26.676 64.915 26.676C90.655 26.676 116.395 26.665 142.135 26.699C143.115 26.699 143.915 26.259 143.915 25.707C143.855 11.729 143.855 14.026 143.915 0.0490007L143.905 0.043004Z" fill="#292929"></path>
+  <path d="M140.258 0L315 0.340524L314.966 27L140 26.9616L140.258 0Z" fill="#292929"></path>
+</svg>
+<div style="z-index:9998;font-family:sans-serif;background-color:#292929;padding:2px 8px;position:fixed;bottom:0;right:0;left:0"></div>
+<div style="z-index:9999;color:white;font-size: 0.7rem;font-family:sans-serif;padding: 5px;position:fixed;bottom:0;right:0">
+  <a href="https://pyscript.com/@bob_andrei03" id="made-on" target="_blank" style="color:#FFF;text-decoration:none;">Made on pyscript.com</a>&nbsp;│&nbsp;<a href="https://pyscript.com/@bob_andrei03/ralph-essence/latest" id="view-code" target="_blank" style="color:#FFF;text-decoration:none;">View Code</a><span id="install-pwa-section" hidden>&nbsp;│&nbsp; <a id="install-pwa" style="cursor:pointer; color:#FFF;">Install</a></span>&nbsp;&nbsp
+</div>
+
+<script>
+let installPrompt = null;
+const installSection = document.querySelector("#install-pwa-section")
+const installButton = document.querySelector("#install-pwa");
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  if ("onappinstalled" in window) {
+    installSection.removeAttribute("hidden")
+  }
+  event.preventDefault();
+  installPrompt = event;
+});
+
+installButton.addEventListener("click", async () => {
+  if (!installPrompt) {
+    return;
+  }
+  const result = await installPrompt.prompt();
+  disableInAppInstallPrompt();
+});
+
+function disableInAppInstallPrompt() {
+  installPrompt = null;
+  installButton.setAttribute("hidden", "");
+};
+</script>
+
+<script>
+  const heap_app_id = "758475466";
+  // Only add analytics if we got an id
+  if (heap_app_id) {
+    // Analytics code
+    window.heap=window.heap||[],heap.load=function(e,t){window.heap.appid=e,window.heap.config=t=t||{};var r=document.createElement("script");r.type="text/javascript",r.async=!0,r.src="https://cdn.heapanalytics.com/js/heap-"+e+".js";var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(r,a);for(var n=function(e){return function(){heap.push([e].concat(Array.prototype.slice.call(arguments,0)))}},p=["addEventProperties","addUserProperties","clearEventProperties","identify","resetIdentity","removeEventProperty","setEventProperties","track","unsetEventProperty"],o=0;o<p.length;o++)heap[p[o]]=n(p[o])};
+    heap.load(heap_app_id);
+
+    // Add event listener to the made-on link
+    document.querySelector("#made-on").addEventListener("click", () => {
+      heap.track("PSADC - Make on Pyscript");
+    });
+    // Add event listener to the view-code link
+    document.querySelector("#view-code").addEventListener("click", () => {
+      heap.track("PSADC - View Code");
+    });
+    // Add event listener to the install-pwa link
+    document.querySelector("#install-pwa").addEventListener("click", () => {
+      heap.track("PSADC - Install PWA");
+    });
+  }
+</script>
+
+<script>
+function showCategory(category){
+
+    let products = document.querySelectorAll('.product');
+
+    products.forEach(product => {
+
+        if(category === 'all'){
+            product.style.display = 'block';
+        }
+
+        else if(product.classList.contains(category)){
+            product.style.display = 'block';
+        }
+
+        else{
+            product.style.display = 'none';
+        }
+
+    });
+}
+</script></body>
+</html>
